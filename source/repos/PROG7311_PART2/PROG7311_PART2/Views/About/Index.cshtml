@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "About Agri-Energy Connect";
+}
+
+<div class="content-box">
+    <!-- This is the wrapper box -->
+
+    <div class="about-container">
+        <h1 class="text-center">About Agri-Energy Connect</h1>
+
+        <section class="intro-section">
+            <p>
+                <strong>Agri-Energy Connect</strong> is a digital platform designed to empower farmers by integrating modern
+                renewable energy technologies with sustainable agriculture. Our mission is to drive a greener future by helping the farming
+                community access clean energy, innovative tools, and valuable knowledge.
+            </p>
+            <p>
+                Whether you're a smallholder farmer or a commercial agri-entrepreneur, Agri-Energy Connect offers solutions tailored to meet your
+                energy and sustainability needs.
+            </p>
+        </section>
+
+        <section class="accordion-section">
+            <h2>What We Offer</h2>
+            <div class="accordion">
+                <button class="accordion-btn">🌿 Sustainability Tools</button>
+                <div class="accordion-panel">
+                    <p>Access guides, calculators, and tracking tools that help you adopt sustainable farming practices integrated with renewable energy.</p>
+                </div>
+
+                <button class="accordion-btn">🔌 Renewable Energy Marketplace</button>
+                <div class="accordion-panel">
+                    <p>Browse solar panels, biogas systems, electric tractors, and other clean-tech tools recommended for farms.</p>
+                </div>
+
+                <button class="accordion-btn">📚 Community & Learning</button>
+                <div class="accordion-panel">
+                    <p>Join webinars, read articles, and connect with other green farmers to share insights and success stories.</p>
+                </div>
+
+                <button class="accordion-btn">📰 Live Updates</button>
+                <div class="accordion-panel">
+                    <p>Stay informed with the latest news, government grants, and innovations in the agri-energy space.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section text-center">
+            <h2>Join Us in Powering a Sustainable Future</h2>
+            <p>Be part of the agri-energy movement and make a difference in your farm and your community.</p>
+            <a class="btn btn-success" asp-controller="LoginRegister" asp-action="Register">Get Started</a>
+        </section>
+    </div>
+
+</div> <!-- End of wrapper -->
+@section Styles {
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/about.js" asp-append-version="true"></script>
+}

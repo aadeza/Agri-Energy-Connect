@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Energy Reports";
+}
+
+<link rel="stylesheet" href="~/css/empER.css" />
+
+<h2>Energy Reports</h2>
+<p>Analyze energy consumption, efficiency, and sustainability metrics.</p>
+
+<div class="reports-container">
+    <!-- Report Cards -->
+    <div class="report-card">
+        <h3>Energy Consumption</h3>
+        <p>Track daily, weekly, and monthly energy usage trends.</p>
+        <a asp-controller="EnergyReports" asp-action="ConsumptionDetails">View Details</a>
+    </div>
+
+    <div class="report-card">
+        <h3>Renewable Energy Usage</h3>
+        <p>Monitor the percentage of energy sourced from renewables.</p>
+        <a asp-controller="EnergyReports" asp-action="RenewableUsage">View Reports</a>
+    </div>
+
+    <div class="report-card">
+        <h3>Efficiency Analysis</h3>
+        <p>Evaluate energy efficiency across different departments.</p>
+        <a asp-controller="EnergyReports" asp-action="EfficiencyAnalysis">View Trends</a>
+    </div>
+
+    <div class="report-card">
+        <h3>Carbon Footprint</h3>
+        <p>Measure emissions and sustainability impact.</p>
+        <a asp-controller="EnergyReports" asp-action="CarbonFootprint">Learn More</a>
+    </div>
+</div>
+
+<script src="~/js/empER.js"></script>

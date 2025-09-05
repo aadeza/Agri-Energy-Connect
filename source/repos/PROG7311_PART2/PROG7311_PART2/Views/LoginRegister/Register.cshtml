@@ -1,0 +1,104 @@
+﻿@model PROG7311_PART2.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="page-wrapper">
+    <div class="register-container">
+        <h2>Create an Account</h2>
+
+        @* Show validation summary *@
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+
+        <form asp-controller="LoginRegister" asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" class="form-control" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" type="password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Role"></label>
+                <select asp-for="Role" class="form-control" onchange="toggleFields()">
+                    <option value="">Select Role</option>
+                    <option value="Farmer">Farmer</option>
+                    <option value="Employee">Employee</option>
+                </select>
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FullName"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div id="farmerFields" style="display: none;">
+                <div class="form-group">
+                    <label asp-for="Location"></label>
+                    <select asp-for="Location" class="form-control">
+                        <option value="">-- Select Province --</option>
+                        <option value="Eastern Cape">Eastern Cape</option>
+                        <option value="Free State">Free State</option>
+                        <option value="Gauteng">Gauteng</option>
+                        <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                        <option value="Limpopo">Limpopo</option>
+                        <option value="Mpumalanga">Mpumalanga</option>
+                        <option value="North West">North West</option>
+                        <option value="Northern Cape">Northern Cape</option>
+                        <option value="Western Cape">Western Cape</option>
+                    </select>
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ContactNumber"></label>
+                    <input asp-for="ContactNumber" class="form-control" />
+                    <span asp-validation-for="ContactNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div id="employeeFields" style="display: none;">
+                <div class="form-group">
+                    <label asp-for="Department"></label>
+                    <select asp-for="Department" class="form-control">
+                        <option value="">-- Select Department --</option>
+                        <option value="Agricultural Support">Agricultural Support</option>
+                        <option value="Technical Services">Technical Services</option>
+                        <option value="Energy Management">Energy Management</option>
+                        <option value="Outreach and Support">Outreach and Support</option>
+                    </select>
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Register</button>
+
+            <div class="form-footer mt-2">
+                Already have an account?
+                <a asp-controller="LoginRegister" asp-action="Login">Log in here</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/loginregister.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/loginregister.js" asp-append-version="true"></script>
+}
+
+

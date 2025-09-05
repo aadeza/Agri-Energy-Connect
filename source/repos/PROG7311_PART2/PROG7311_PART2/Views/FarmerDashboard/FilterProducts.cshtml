@@ -1,0 +1,85 @@
+﻿@model List<PROG7311_PART2.Models.Product>
+
+@{
+    ViewData["Title"] = "Filter Products";
+}
+
+<div class="dashboard-container">
+    <h2>Filter Products</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <!-- Filter Form -->
+    <form asp-controller="FarmerDashboard" asp-action="FilterProducts" method="get">
+        <div class="form-group">
+            <label for="filterType">Filter By:</label>
+            <select id="filterType" name="filterType" class="form-control" onchange="updateInputField()">
+                <option value="name">Product Name</option>
+                <option value="category">Category</option>
+                <option value="date">Production Date</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="filterInputContainer">
+            <label for="filterValue">Enter Value:</label>
+            <input type="text" id="filterValue" name="filterValue" class="form-control" placeholder="Enter value">
+        </div>
+
+        <div class="form-group">
+            <label for="sortOrder">Sort Order:</label>
+            <select name="sortOrder" class="form-control">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Apply Filters</button>
+        <a asp-controller="EmployeeDashboard" asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>
+    </form>
+
+    <!-- Display Filtered Products -->
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Production Date</th>
+                <th>Farmer</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.ProductName</td>
+                    <td>@product.Category</td>
+                    <td>@product.ProductionDate.ToString("yyyy-MM-dd")</td>
+                    <td>@product.Farmer?.FullName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function updateInputField() {
+        var filterType = document.getElementById("filterType").value;
+        var filterInputContainer = document.getElementById("filterInputContainer");
+        var filterInput = document.getElementById("filterValue");
+
+        if (filterType === "date") {
+            filterInput.type = "date";
+            filterInput.placeholder = "Select a date";
+        } else {
+            filterInput.type = "text";
+            filterInput.placeholder = "Enter value";
+        }
+    }
+</script>

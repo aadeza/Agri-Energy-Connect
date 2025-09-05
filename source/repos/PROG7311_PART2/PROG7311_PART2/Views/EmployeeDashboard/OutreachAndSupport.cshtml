@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Community Outreach & Support";
+}
+
+<link rel="stylesheet" href="~/css/empOS.css" />
+
+<h2>Community Outreach & Support</h2>
+<p>Engage with local communities, provide assistance, and support sustainable initiatives.</p>
+
+<div class="outreach-container">
+    <!-- Outreach & Support Cards -->
+    <div class="outreach-card">
+        <h3>Community Programs</h3>
+        <p>Participate in local agricultural and sustainability programs.</p>
+        <a asp-controller="OutreachAndSupport" asp-action="CommunityPrograms">View Programs</a>
+    </div>
+
+    <div class="outreach-card">
+        <h3>Farmer Assistance</h3>
+        <p>Provide resources and support to farmers in need.</p>
+        <a asp-controller="OutreachAndSupport" asp-action="FarmerAssistance">Get Assistance</a>
+    </div>
+
+    <div class="outreach-card">
+        <h3>Training & Workshops</h3>
+        <p>Join educational sessions on modern farming techniques.</p>
+        <a asp-controller="OutreachAndSupport" asp-action="TrainingWorkshops">View Workshops</a>
+    </div>
+
+    <div class="outreach-card">
+        <h3>Volunteer Opportunities</h3>
+        <p>Sign up to contribute to outreach and support initiatives.</p>
+        <a asp-controller="OutreachAndSupport" asp-action="Volunteer">Sign Up</a>
+    </div>
+</div>
+
+<script src="~/js/empOS.js"></script>

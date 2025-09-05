@@ -1,0 +1,112 @@
+﻿.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+    .about-container h1,
+    .about-container h2 {
+        color: #2a7b2a;
+    }
+
+.text-center {
+    text-align: center;
+}
+
+.intro-section {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.accordion-section {
+    margin-bottom: 2rem;
+}
+
+.accordion {
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+
+.accordion-btn {
+    background-color: #f5f5f5;
+    color: #333;
+    cursor: pointer;
+    padding: 1rem;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    transition: background-color 0.3s ease;
+    font-size: 1rem;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+}
+
+    .accordion-btn:hover {
+        background-color: #e0f0e0;
+    }
+
+.accordion-panel {
+    padding: 0 1rem;
+    background-color: #fff;
+    display: none;
+    overflow: hidden;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+    .accordion-panel.show {
+        display: block;
+    }
+
+.cta-section {
+    margin-top: 3rem;
+}
+
+    .cta-section p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+.btn-success {
+    background-color: #2a7b2a;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+    .btn-success:hover {
+        background-color: #256c25;
+    }
+
+.content-box {
+    background-color: rgba(255, 255, 255, 0.4); /* Nearly see-through white */
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Gentle shadow for depth */
+    margin: 2rem auto;
+    max-width: 1000px;
+    color: #333; /* Dark text for contrast */
+    backdrop-filter: blur(4px); /* Optional blur effect */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Soft border for clarity */
+}
+.about-container h1,
+.about-container h2 {
+    color: #2a7b2a;
+    text-shadow: 0 0 1px white, 0 0 2px white;
+}
+.content-box p {
+    font-weight: bold;
+    font-size: 1.15rem; /* Slightly larger than 1rem */
+    line-height: 1.8; /* Comfortable spacing */
+    color: #333; /* Consistent with your theme */
+}
+
+

@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Introductory Paragraph Block -->
+<div class="intro-block">
+    <h1 class="display-4 text-center">Agri-Energy Connect</h1>
+    <p class="intro-text">
+        Welcome to Agri-Energy Connect, a platform designed to bridge the gap between sustainable farming practices and
+        innovative green energy solutions. Our mission is to empower farmers with the knowledge, tools, and resources they
+        need to embrace renewable energy in their agricultural practices, while fostering collaboration and innovation within
+        the farming community. Join us today in building a more sustainable future for agriculture and energy!
+    </p>
+
+    <!-- Learn More Button -->
+    <div class="text-center">
+        <a href="@Url.Action("Index", "About")" class="btn btn-primary">Lets Go!</a>
+    </div>
+
+</div>
+<!-- Introductory Paragraph Block -->
+<div class="news-wrapper">
+    <h2 class="news-header">🚨 Latest Farm News 🚨</h2>
+
+    <!-- News Block -->
+    <div class="news-updates-container">
+        <div class="news-update">
+            <h3>Government Launches Grant Program for Solar-Powered Farms</h3>
+            <div class="news-content">
+                <p>
+                    Farmers across the country can now apply for a new government grant that supports the installation
+                    of solar panels on agricultural land. The program aims to reduce energy costs and promote sustainable farming.
+                </p>
+                <img src="~/images/image1_solarpanel.png" alt="solar panel" class="small-news-image">
+            </div>
+        </div>
+
+        <div class="news-update">
+            <h3>Agri-Energy Connect Pilot Farm Achieves Net-Zero Energy</h3>
+            <div class="news-content">
+                <p>
+                    One of our partner farms has officially reached net-zero energy usage after integrating solar and biogas systems.
+                    This milestone sets an example for what’s possible through clean energy innovation in agriculture.
+                </p>
+                <img src="~/images/image2_netzeroenergy.png" alt="Net Zero Energy" class="small-news-image">
+            </div>
+        </div>
+
+        <div class="news-update">
+            <h3>Upcoming Webinar: How to Transition to Renewable Energy in Farming</h3>
+            <div class="news-content">
+                <p>
+                    Join industry experts in a free webinar hosted by Agri-Energy Connect.
+                    Topics include cost-saving tips, energy system comparisons, and success stories from local farmers.
+                </p>
+                <img src="~/images/image3_webinar.png" alt="Webinar" class="small-news-image">
+            </div>
+        </div>
+
+        <div class="news-update">
+            <h3>Agri-Energy Marketplace Launches New Green Equipment Listings</h3>
+            <div class="news-content">
+                <p>
+                    Our Green Energy Marketplace now features new eco-friendly farming equipment,
+                    including energy-efficient irrigation systems and electric tractors.
+                </p>
+                <img src="~/images/image4_farmingequipment.png" alt="Farming Equipment" class="small-news-image">
+            </div>
+        </div>
+    </div>
+</div>

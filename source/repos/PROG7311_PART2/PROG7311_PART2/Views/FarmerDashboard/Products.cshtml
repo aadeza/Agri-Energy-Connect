@@ -1,0 +1,63 @@
+﻿@model List<PROG7311_PART2.Models.Farmer>
+
+@{
+    ViewData["Title"] = "Farmers & Their Products";
+}
+
+<div class="dashboard-container">
+    <h2>Farmers & Their Products</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Farmer Name</th>
+                <th>Location</th>
+                <th>Contact Number</th>
+                <th>Products</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var farmer in Model)
+            {
+                <tr>
+                    <td>@farmer.FullName</td>
+                    <td>@farmer.Location</td>
+                    <td>@farmer.ContactNumber</td>
+                    <td>
+                        @if (farmer.Products != null && farmer.Products.Any())
+                        {
+                            <ul>
+                                @foreach (var product in farmer.Products)
+                                {
+                                    <li>
+                                        <strong>@product.ProductName</strong>
+                                        <br>Category: @product.Category
+                                        <br>Production Date: @product.ProductionDate.ToString("yyyy-MM-dd")
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span>No products available</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Button to go to Filtering Page -->
+    <a asp-controller="FarmerDashboard" asp-action="FilterProducts" class="btn btn-primary">Filter Products</a>
+    <a asp-controller="EmployeeDashboard" asp-action="Index" class="btn btn-primary" style="background-color: grey; border-color: grey;">Cancel</a>
+</div>

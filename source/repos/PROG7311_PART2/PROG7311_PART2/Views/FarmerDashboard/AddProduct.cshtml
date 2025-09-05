@@ -1,0 +1,60 @@
+﻿@model PROG7311_PART2.Models.Product
+
+@{
+    ViewData["Title"] = "Add New Product";
+}
+
+<div class="dashboard-container">
+    <h2>Add New Product</h2>
+
+    <!-- ✅ Display TempData messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <form asp-controller="FarmerDashboard" asp-action="AddProduct" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label asp-for="ProductName" class="control-label"></label>
+            <input asp-for="ProductName" class="form-control" />
+            <span asp-validation-for="ProductName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Category" class="control-label"></label>
+            <select asp-for="Category" class="form-control">
+                <option value="">-- Select a category --</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Grain">Grains</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Meat">Meat</option>
+                <option value="Poultry">Poultry</option>
+                <option value="Fish">Fish</option>
+                <option value="Herbs">Herbs</option>
+                <option value="Flowers">Flowers</option>
+                <option value="Nuts">Nuts</option>
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ProductionDate" class="control-label"></label>
+            <input asp-for="ProductionDate" class="form-control" type="date" />
+            <span asp-validation-for="ProductionDate" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Add Product</button>
+    </form>
+</div>
+
+<!-- ✅ Add validation scripts -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

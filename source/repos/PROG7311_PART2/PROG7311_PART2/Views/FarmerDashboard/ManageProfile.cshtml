@@ -1,0 +1,52 @@
+﻿@model List<PROG7311_PART2.Models.Product>
+
+@{
+    ViewData["Title"] = "Manage Profile";
+}
+
+<div class="dashboard-container">
+    <h2>Manage Profile</h2>
+
+    <!-- Display Farmer Information -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4>Farmer Information</h4>
+            <p><strong>Name:</strong> @ViewBag.FarmerName</p>
+            <p><strong>Number:</strong> @ViewBag.FarmerNumber</p>
+            <p><strong>Location:</strong> @ViewBag.FarmerLocation</p>
+            <a asp-action="EditProfile" class="btn btn-primary">Edit Profile</a>
+        </div>
+    </div>
+
+    <!-- Display Product Listings -->
+    <h3>My Products</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Production Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.ProductName</td>
+                    <td>@product.Category</td>
+                    <td>@product.ProductionDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a asp-action="EditProduct" asp-route-id="@product.ProductID" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="DeleteProduct" asp-route-id="@product.ProductID" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- ✅ Add validation scripts -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

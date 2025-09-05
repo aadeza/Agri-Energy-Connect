@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "System Diagnostics";
+}
+
+<link rel="stylesheet" href="~/css/empSD.css" />
+
+<h2>System Diagnostics</h2>
+<p>Monitor system performance, detect issues, and ensure optimal functionality.</p>
+
+<div class="diagnostics-container">
+    <!-- Diagnostics & Monitoring Cards -->
+    <div class="diagnostics-card">
+        <h3>Server Health</h3>
+        <p>Check real-time server status and uptime.</p>
+        <a asp-controller="SystemDiagnostics" asp-action="ServerHealth">View Status</a>
+    </div>
+
+    <div class="diagnostics-card">
+        <h3>Network Performance</h3>
+        <p>Analyze network speed, connectivity, and latency.</p>
+        <a asp-controller="SystemDiagnostics" asp-action="NetworkPerformance">View Report</a>
+    </div>
+
+    <div class="diagnostics-card">
+        <h3>Error Logs</h3>
+        <p>Review system errors and troubleshoot issues.</p>
+        <a asp-controller="SystemDiagnostics" asp-action="ErrorLogs">View Logs</a>
+    </div>
+
+    <div class="diagnostics-card">
+        <h3>Security Checks</h3>
+        <p>Run security diagnostics to detect vulnerabilities.</p>
+        <a asp-controller="SystemDiagnostics" asp-action="SecurityChecks">Run Scan</a>
+    </div>
+</div>
+
+<script src="~/js/empSD.js"></script>

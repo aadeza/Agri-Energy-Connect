@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Employee Dashboard";
+    var department = ViewData["Department"] as string ?? "";
+}
+
+@if (TempData["LoginSuccess"] != null)
+{
+    <div class="alert alert-success">@TempData["LoginSuccess"]</div>
+}
+
+<link rel="stylesheet" href="~/css/employee.css" />
+<script src="~/js/employee.js"></script>
+
+<div class="dashboard-container">
+    <h2>Welcome to the Employee Dashboard</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="dashboard-grid">
+        <!-- Universal Functionality -->
+        <div class="dashboard-tile">
+            <h3>Add New Farmer</h3>
+            <a asp-controller="FarmerDashboard" asp-action="Add" class="btn btn-primary">Go</a>
+        </div>
+
+        <div class="dashboard-tile">
+            <h3>View Farmer's Products</h3>
+            <a asp-controller="FarmerDashboard" asp-action="Products">Go</a>
+        </div>
+
+        <!-- Department Specific Blocks -->
+        <div class="dashboard-tile @(department != "Agricultural Support" ? "disabled" : "")">
+            <h3>Agricultural Insights</h3>
+            <a asp-controller="EmployeeDashboard"
+               asp-action="AgriculturalInsights"
+               class="@(department != "Agricultural Support" ? "disabled-link" : "")">
+                Go
+            </a>
+        </div>
+
+        <div class="dashboard-tile @(department != "Technical Services" ? "disabled" : "")">
+            <h3>System Diagnostics</h3>
+            <a asp-controller="EmployeeDashboard"
+               asp-action="SystemDiagnostics"
+               class="@(department != "Technical Services" ? "disabled-link" : "")">
+                Go
+            </a>
+        </div>
+
+        <div class="dashboard-tile @(department != "Energy Management" ? "disabled" : "")">
+            <h3>Energy Reports</h3>
+            <a asp-controller="EmployeeDashboard"
+               asp-action="EnergyReports"
+               class="@(department != "Energy Management" ? "disabled-link" : "")">
+                Go
+            </a>
+        </div>
+
+        <div class="dashboard-tile @(department != "Outreach and Support" ? "disabled" : "")">
+            <h3>Community Outreach</h3>
+            <a asp-controller="EmployeeDashboard"
+               asp-action="OutreachAndSupport"
+               class="@(department != "Outreach and Support" ? "disabled-link" : "")">
+                Go
+            </a>
+        </div>
+    </div>
+</div>

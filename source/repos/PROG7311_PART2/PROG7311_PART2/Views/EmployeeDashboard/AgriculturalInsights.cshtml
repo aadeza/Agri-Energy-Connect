@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Agricultural Insights";
+}
+
+<link rel="stylesheet" href="~/css/empAI.css" />
+
+<h2>Agricultural Insights</h2>
+<p>Explore key agricultural trends, reports, and analytics to support informed decision-making.</p>
+
+<div class="insights-container">
+    <!-- Insights Cards -->
+    <div class="insight-card">
+        <h3>Weather Forecast</h3>
+        <p>Stay updated on upcoming weather patterns affecting agriculture.</p>
+        <a asp-controller="AgriculturalInsights" asp-action="WeatherDetails">View Details</a>
+    </div>
+
+    <div class="insight-card">
+        <h3>Soil Health Reports</h3>
+        <p>Analyze soil conditions and recommendations for optimal crop growth.</p>
+        <a asp-controller="AgriculturalInsights" asp-action="SoilReports">View Reports</a>
+    </div>
+
+    <div class="insight-card">
+        <h3>Market Trends</h3>
+        <p>Track agricultural product prices and demand fluctuations.</p>
+        <a asp-controller="AgriculturalInsights" asp-action="MarketTrends">View Trends</a>
+    </div>
+
+    <div class="insight-card">
+        <h3>Farming Techniques</h3>
+        <p>Discover innovative farming methods to improve yield and efficiency.</p>
+        <a asp-controller="AgriculturalInsights" asp-action="FarmingTechniques">Learn More</a>
+    </div>
+</div>
+
+<script src="~/js/empAI.js"></script>
